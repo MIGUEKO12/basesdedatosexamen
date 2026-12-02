@@ -1,0 +1,134 @@
+@baseUrl = http://localhost:8080
+
+### Listar monedas
+GET {{baseUrl}}/api/monedas/listar
+
+### Obtener moneda
+GET {{baseUrl}}/api/monedas/1
+
+### Agregar moneda
+POST {{baseUrl}}/api/monedas/agregar
+Content-Type: application/json
+
+{
+  "id": 0,
+  "nombre": "Barra Costeña",
+  "sigla": "BAR",
+  "simbolo": "B$",
+  "emisor": "Banco Costeño"
+}
+
+### Modificar moneda
+PUT {{baseUrl}}/api/monedas/modificar
+Content-Type: application/json
+
+{
+  "id": 1,
+  "nombre": "Drham de los Emiratos Arabes Unidos",
+  "sigla": "AED",
+  "simbolo": "D",
+  "emisor": "Banco Central"
+}
+
+### Eliminar moneda
+DELETE {{baseUrl}}/api/monedas/eliminar/178
+
+### Cambios por periodo (filtro en el body, por sigla)
+GET {{baseUrl}}/api/monedas/listarporperiodo
+Content-Type: application/json
+
+{
+  "desde": "2018-01-01",
+  "hasta": "2018-06-01",
+  "sigla": "COP"
+}
+
+### Cambios por periodo (por id de moneda en la URL)
+GET {{baseUrl}}/api/monedas/listarporperiodo/35?desde=2018-01-01&hasta=2018-06-01
+
+### Listar cambios
+GET {{baseUrl}}/api/cambiosmoneda/listar
+
+### Agregar cambio
+POST {{baseUrl}}/api/cambiosmoneda/agregar
+Content-Type: application/json
+
+{
+  "id": 0,
+  "moneda": { "id": 35 },
+  "fecha": "2030-01-01",
+  "valor": 4000.5
+}
+
+### Modificar cambio
+PUT {{baseUrl}}/api/cambiosmoneda/modificar
+Content-Type: application/json
+
+{
+  "id": 1,
+  "moneda": { "id": 35 },
+  "fecha": "2030-01-01",
+  "valor": 4100
+}
+
+### Eliminar cambio
+DELETE {{baseUrl}}/api/cambiosmoneda/eliminar/1
+
+### Listar paises
+GET {{baseUrl}}/api/paises/listar
+
+### Agregar pais
+POST {{baseUrl}}/api/paises/agregar
+Content-Type: application/json
+
+{
+  "id": 0,
+  "nombre": "Costalandia",
+  "codigoAlfa2": "CL",
+  "codigoAlfa3": "CLD",
+  "moneda": { "id": 1 }
+}
+
+### Modificar pais
+PUT {{baseUrl}}/api/paises/modificar
+Content-Type: application/json
+
+{
+  "id": 1,
+  "nombre": "Costalandia",
+  "codigoAlfa2": "CL",
+  "codigoAlfa3": "CLD",
+  "moneda": { "id": 2 }
+}
+
+### Eliminar pais
+DELETE {{baseUrl}}/api/paises/eliminar/1
+
+### Listar usuarios
+GET {{baseUrl}}/api/usuarios/listar
+
+### Agregar usuario
+POST {{baseUrl}}/api/usuarios/agregar
+Content-Type: application/json
+
+{
+  "id": 0,
+  "usuario": "jperez",
+  "nombre": "Juan Perez",
+  "clave": "123",
+  "activo": true
+}
+
+### Modificar usuario
+PUT {{baseUrl}}/api/usuarios/modificar
+Content-Type: application/json
+
+{
+  "id": 1,
+  "usuario": "jperez",
+  "nombre": "Juan Perez Gomez",
+  "activo": true
+}
+
+### Eliminar usuario
+DELETE {{baseUrl}}/api/usuarios/eliminar/1
