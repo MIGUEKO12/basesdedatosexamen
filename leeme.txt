@@ -1,5 +1,5 @@
 Taller 7 - API de Monedas
-Braiam Solano
+Braiam Solano y Juan Acuña
 
 Que hay en la carpeta
 - apimoneda: el proyecto en Spring Boot
